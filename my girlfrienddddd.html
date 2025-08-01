@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Girlfriend?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      /* Kuromi theme background image (not a celebrity but Kuromi character art) */
+      background: url('https://imgur.com/gallery/kuromi-4q8b70V') center center/cover no-repeat fixed, radial-gradient(ellipse at 60% 15%, #7c43bd 0%, #281d3a 60%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+      color: #e1bee7;
+      overflow-x: hidden;
+    }
+    /* Overlay to add a dark filter on top of the image for text visibility */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(40, 29, 58, 0.55);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .flowers-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .rose {
+      position: absolute;
+      width: 80px;
+      opacity: 1;
+      filter: drop-shadow(0 0 28px #e53935) brightness(1.5) contrast(1.3);
+    }
+    .rose.r1 { top: 5%; left: 8%;}
+    .rose.r2 { top: 78%; left: 8%;}
+    .rose.r3 { top: 8%; left: 80%;}
+    .rose.r4 { top: 83%; left: 72%;}
+    .rose.r5 { top: 60%; left: 10%;}
+    .rose.r6 { top: 60%; left: 85%;}
+    .rose.r7 { top: 40%; left: 50%;}
+    .rose.r8 { top: 30%; left: 18%;}
+    .container {
+      max-width: 370px;
+      margin: 100px auto 0 auto;
+      background: rgba(32, 18, 53, 0.88);
+      border-radius: 32px;
+      box-shadow: 0 0 44px #b388ff77;
+      padding: 38px 22px 34px 22px;
+      text-align: center;
+      position: relative;
+      border: 3px solid #7c43bd;
+      z-index: 2;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 1.55em;
+      margin-bottom: 18px;
+      color: #b388ff;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 11px #7c43bd, 0 0px 1px #fff;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+    }
+    .question {
+      font-size: 1.19em;
+      color: #e1bee7;
+      margin-bottom: 32px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px #7c43bd99;
+    }
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      align-items: center;
+    }
+    .yes-btn, .no-btn {
+      font-family: inherit;
+      font-weight: bold;
+      padding: 15px 36px;
+      border-radius: 22px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 24px #7c43bd55;
+      font-size: 1.35em;
+      letter-spacing: 1px;
+      margin-bottom: 0;
+      background: linear-gradient(90deg, #ba68c8 40%, #7c43bd 100%);
+      color: #fff;
+    }
+    .yes-btn {
+      background: linear-gradient(100deg, #7c43bd 60%, #ba68c8 120%);
+      color: #fff;
+      font-size: 1.35em;
+      transition: font-size 0.3s, padding 0.2s;
+      box-shadow: 0 0 20px #b388ff99;
+    }
+    .no-btn {
+      background: linear-gradient(90deg, #e53935 50%, #4a2967 100%);
+      color: #fff;
+      font-size: 1.35em;
+      box-shadow: 0 0 12px #ba68c899;
+    }
+    .yes-btn.big {
+      font-size: 2.7em !important;
+      padding: 30px 70px !important;
+      box-shadow: 0 0 38px #e53935cc;
+      z-index: 3;
+    }
+    .end-msg {
+      font-size: 1.45em;
+      color: #e53935;
+      margin-top: 40px;
+      font-weight: bold;
+      text-shadow: 0 2px 14px #7c43bd, 0 0px 1px #fff;
+      animation: fadein 1.4s;
+      letter-spacing: 2px;
+    }
+    @keyframes fadein {
+      from { opacity: 0; transform: scale(0.8);}
+      to { opacity: 1; transform: scale(1);}
+    }
+    @media (max-width: 500px) {
+      .container { max-width: 98vw; padding: 12vw 4vw 10vw 4vw; margin-top: 22px;}
+      h1 { font-size: 1.08em; }
+      .yes-btn.big { font-size: 1.8em !important; padding: 19px 44px !important; }
+      .btn-row { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flowers-bg">
+    <!-- Red Roses SVGs (OpenMoji) -->
+    <img class="rose r1" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@latest/color/svg/1F339.svg" alt="rose">
+    <img class="rose r2" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@latest/color/svg/1F339.svg" alt="rose">
+    <img class="rose r3" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@latest/color/svg/1F339.svg" alt="rose">
+    <img class="rose r4" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@latest/color/svg/1F339.svg" alt="rose">
+    <img class="rose r5" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@latest/color/svg/1F339.svg" alt="rose">
+    <img class="rose r6" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@latest/color/svg/1F339.svg" alt="rose">
+    <img class="rose r7" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@latest/color/svg/1F339.svg" alt="rose">
+    <img class="rose r8" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@latest/color/svg/1F339.svg" alt="rose">
+  </div>
+  <div class="container">
+    <h1>Will you be my girlfriend? 💜</h1>
+    <div class="question">Samrudhi, will you be my girlfriend?</div>
+    <div class="btn-row" id="btnRow">
+      <button class="yes-btn" id="yesBtn">Yes</button>
+      <button class="no-btn" id="noBtn">No</button>
+    </div>
+    <div class="end-msg" id="endMsg" style="display:none;">
+      I LOVE YOU SM SAMRUDHI 😽🌹
+    </div>
+  </div>
+  <script>
+    let yesBtn = document.getElementById('yesBtn');
+    let noBtn = document.getElementById('noBtn');
+    let btnRow = document.getElementById('btnRow');
+    let endMsg = document.getElementById('endMsg');
+    let yesSize = 1;
+
+    noBtn.onclick = function() {
+      yesSize += 0.38;
+      yesBtn.classList.add('big');
+      yesBtn.style.fontSize = (1.25 * yesSize) + 'em';
+      yesBtn.style.padding = (15 * yesSize) + 'px ' + (36 * yesSize) + 'px';
+      setTimeout(() => yesBtn.classList.remove('big'), 350);
+    };
+
+    yesBtn.onclick = function() {
+      btnRow.style.display = 'none';
+      endMsg.style.display = 'block';
+    };
+  </script>
+</body>
+</html>
